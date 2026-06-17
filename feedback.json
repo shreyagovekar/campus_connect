@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "student_email": "student@campusconnect.com",
+    "student_name": "Jane Doe",
+    "subject": "Library Timings Extension",
+    "message": "It would be extremely helpful for hostel students if library hours were extended until 10 PM during exam seasons.",
+    "date": "2026-06-13",
+    "status": "Pending"
+  },
+  {
+    "id": 2,
+    "student_email": "priya@123",
+    "student_name": "Priya Patil",
+    "subject": "hostel wifi issue",
+    "message": "girls hostel",
+    "date": "2026-06-16",
+    "status": "Pending"
+  },
+  {
+    "id": 3,
+    "student_email": "vaishnavi@gmail.com",
+    "student_name": "Vaishnavi Patil",
+    "subject": "hostel wifi issue",
+    "message": "hostel",
+    "date": "2026-06-17",
+    "status": "Pending"
+  }
+]

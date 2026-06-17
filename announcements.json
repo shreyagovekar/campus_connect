@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Semester Exams Schedule Released",
+    "description": "The end semester theory exams will begin from July 15th, 2026. Detailed time table has been uploaded.",
+    "date": "2026-06-12",
+    "posted_by": "Dr. Sarah Jenkins (Admin)"
+  },
+  {
+    "id": 2,
+    "title": "CS-302 Assignment Submission",
+    "description": "Please submit your Computer Science assignments by June 20th. No extensions will be allowed.",
+    "date": "2026-06-14",
+    "posted_by": "Prof. Alan Turing (Faculty)"
+  },
+  {
+    "id": 3,
+    "title": "semister result is on the notice board",
+    "description": "wveryone can show",
+    "date": "2026-06-16",
+    "posted_by": "shreya (Faculty)"
+  },
+  {
+    "id": 4,
+    "title": "exams are scheduled",
+    "description": "no",
+    "date": "2026-06-17",
+    "posted_by": "Riya Sawant (Faculty)"
+  }
+]

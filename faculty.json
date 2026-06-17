@@ -1,0 +1,26 @@
+[
+  {
+    "email": "faculty@campusconnect.com",
+    "name": "Prof. Alan Turing",
+    "department": "Computer Science",
+    "designation": "Professor & Head of Department",
+    "contact": "+91 98765 01234",
+    "office_location": "Turing Lab, Block C, 2nd Floor"
+  },
+  {
+    "email": "shreyagovekar4@gmail.com",
+    "name": "shreya",
+    "department": "Computer Science",
+    "designation": "Assistant Professor",
+    "contact": "",
+    "office_location": ""
+  },
+  {
+    "email": "riya@gmail.com",
+    "name": "Riya Sawant",
+    "department": "Computer Science",
+    "designation": "Assistant Professor",
+    "contact": "",
+    "office_location": ""
+  }
+]

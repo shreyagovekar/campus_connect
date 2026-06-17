@@ -1,0 +1,56 @@
+[
+  {
+    "email": "admin@campusconnect.com",
+    "name": "Dr. Sarah Jenkins",
+    "password_hash": "24075306aae130080411ee16f73117feab0027732a393cc56041ec6eb7b451c0",
+    "role": "admin"
+  },
+  {
+    "email": "faculty@campusconnect.com",
+    "name": "Prof. Alan Turing",
+    "password_hash": "2ef0b777a83d3e6027581534063229b0070c79ab6c483a936a5ef48ee5f5be41",
+    "role": "faculty"
+  },
+  {
+    "email": "student@campusconnect.com",
+    "name": "Jane Doe",
+    "password_hash": "429b62fb167098e98327d6d5ef664a787265be7973d9e0755eeeb92d77051ab8",
+    "role": "student"
+  },
+  {
+    "email": "shreyagovekar4@gmail.com",
+    "name": "shreya",
+    "password_hash": "c81f6f21a16d3a779611d5f3434a532e4da6c1d2a94dc9b3abc539c58bc4ac46",
+    "role": "faculty"
+  },
+  {
+    "email": "vaibhavi@student.com",
+    "name": "Vaibhavi Bhaskar Gosavi",
+    "password_hash": "d1f4774f5dcd7d6f199fd41e88d4f51902f8aef603eee632e2f795e46e288415",
+    "role": "student"
+  },
+  {
+    "email": "neha@gmail.com",
+    "name": "Neha Sawant",
+    "password_hash": "89edd18fca1ebf58639e9439a61cd7b9f80d40892568ec795ab4817d97ada56c",
+    "role": "student"
+  },
+  {
+    "email": "priya@123",
+    "name": "Priya Patil",
+    "password_hash": "bdcd8f14a7b9cee0c191985e3e1b7d9e47cbdfa92b2df68b91cbd7828a21e35b",
+    "role": "student"
+  },
+  {
+    "email": "vaishnavi@gmail.com",
+    "name": "Vaishnavi Patil",
+    "password_hash": "5435738e9047db2b1a75a56b3a932eff9e3be096773ce386c256dd6ba0c28c66",
+    "role": "student"
+  },
+  {
+    "email": "riya@gmail.com",
+    "name": "Riya Sawant",
+    "password_hash": "1fe5c52bdf4951bfa0948c314a69c4a6a28c937ffa3452bc66221fe4097be2ba",
+    "role": "faculty"
+  }
+]

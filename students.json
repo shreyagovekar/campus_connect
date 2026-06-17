@@ -1,0 +1,47 @@
+[
+  {
+    "email": "student@campusconnect.com",
+    "name": "Jane Doe",
+    "roll_no": "CS202601",
+    "department": "Computer Science",
+    "semester": "6th",
+    "contact": "+91 98765 43210",
+    "address": "Student Hostel Room 304, Campus Grounds"
+  },
+  {
+    "email": "vaibhavi@student.com",
+    "name": "Vaibhavi Bhaskar Gosavi",
+    "roll_no": "CS202602",
+    "department": "Computer Science",
+    "semester": "1st",
+    "contact": "",
+    "address": ""
+  },
+  {
+    "email": "neha@gmail.com",
+    "name": "Neha Sawant",
+    "roll_no": "CS202603",
+    "department": "Computer Science",
+    "semester": "1st",
+    "contact": "",
+    "address": ""
+  },
+  {
+    "email": "priya@123",
+    "name": "Priya Patil",
+    "roll_no": "CS202604",
+    "department": "Information Technology",
+    "semester": "5th",
+    "contact": "",
+    "address": ""
+  },
+  {
+    "email": "vaishnavi@gmail.com",
+    "name": "Vaishnavi Patil",
+    "roll_no": "CS202605",
+    "department": "Information Technology",
+    "semester": "6th",
+    "contact": "",
+    "address": ""
+  }
+]

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Resources | Campus Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <i class="fa-solid fa-graduation-cap"></i> CAMPUS CONNECT
+    </a>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <span style="font-size: 0.9rem; color: var(--text-secondary);">
+        Role: <strong style="color: var(--accent-cyan);">Student</strong>
+      </span>
+      <a href="{{ url_for('logout') }}" class="nav-btn nav-btn-outline" style="padding: 0.4rem 1.2rem;">
+        <i class="fa-solid fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Grid -->
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div>
+        <h3 class="sidebar-title">Navigation</h3>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="{{ url_for('student_dashboard') }}" class="sidebar-link">
+              <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_profile') }}" class="sidebar-link">
+              <i class="fa-solid fa-user"></i> Profile details
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_attendance') }}" class="sidebar-link">
+              <i class="fa-solid fa-clipboard-user"></i> Attendance tracker
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_events') }}" class="sidebar-link">
+              <i class="fa-solid fa-calendar-days"></i> College events
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_announcements') }}" class="sidebar-link">
+              <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_resources') }}" class="sidebar-link active">
+              <i class="fa-solid fa-folder-open"></i> Study Resources
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_feedback') }}" class="sidebar-link">
+              <i class="fa-solid fa-comments"></i> Support & Feedback
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main fade-in-up">
+      <div>
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Academic Resources</h2>
+        <p style="color: var(--text-secondary);">Download class slides, assignment worksheets, and lecture reading sheets uploaded by professors.</p>
+      </div>
+
+      <!-- Resource List -->
+      <div class="grid-3">
+        {% if resources %}
+          {% for res in resources %}
+            <div class="glass dash-card">
+              <div class="feature-icon-wrapper" style="width: 44px; height: 44px; font-size: 1.15rem; background: rgba(0, 242, 254, 0.1); color: var(--accent-cyan); margin-bottom: 1rem;">
+                <i class="fa-solid fa-file-pdf"></i>
+              </div>
+              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">{{ res.title }}</h3>
+              <span class="badge badge-resolved" style="width: fit-content; margin-bottom: 0.75rem;">{{ res.subject }}</span>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; flex-grow: 1; margin-bottom: 1.25rem;">{{ res.description }}</p>
+              
+              <div style="border-top: 1px solid var(--glass-border); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted);">
+                <span>By {{ res.uploaded_by }}</span>
+                <a href="{{ res.link }}" target="_blank" class="btn btn-primary" style="padding: 0.4rem 1rem; font-size: 0.75rem;">
+                  <i class="fa-solid fa-download"></i> View Reference
+                </a>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="glass" style="grid-column: span 3; text-align: center; color: var(--text-muted); padding: 5rem 0;">
+            <i class="fa-solid fa-cubes-stacked" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <p>No study materials or links uploaded yet.</p>
+          </div>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

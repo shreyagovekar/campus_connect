@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "student_email": "student@campusconnect.com",
+    "date": "2026-06-10",
+    "subject": "CS-302 Design & Analysis of Algorithms",
+    "status": "Present",
+    "marked_by": "faculty@campusconnect.com"
+  },
+  {
+    "id": 2,
+    "student_email": "student@campusconnect.com",
+    "date": "2026-06-11",
+    "subject": "CS-302 Design & Analysis of Algorithms",
+    "status": "Present",
+    "marked_by": "faculty@campusconnect.com"
+  },
+  {
+    "id": 3,
+    "student_email": "student@campusconnect.com",
+    "date": "2026-06-12",
+    "subject": "CS-302 Design & Analysis of Algorithms",
+    "status": "Absent",
+    "marked_by": "faculty@campusconnect.com"
+  },
+  {
+    "id": 4,
+    "student_email": "student@campusconnect.com",
+    "date": "2026-06-15",
+    "subject": "CS-302 Design & Analysis of Algorithms",
+    "status": "Absent",
+    "marked_by": "shreyagovekar4@gmail.com"
+  },
+  {
+    "id": 5,
+    "student_email": "vaibhavi@student.com",
+    "date": "2026-06-15",
+    "subject": "CS-302 Design & Analysis of Algorithms",
+    "status": "Present",
+    "marked_by": "shreyagovekar4@gmail.com"
+  },
+  {
+    "id": 6,
+    "student_email": "neha@gmail.com",
+    "date": "2026-06-15",
+    "subject": "CS-302 Design & Analysis of Algorithms",
+    "status": "Present",
+    "marked_by": "shreyagovekar4@gmail.com"
+  },
+  {
+    "id": 7,
+    "student_email": "priya@123",
+    "date": "2026-06-15",
+    "subject": "CS-302 Design & Analysis of Algorithms",
+    "status": "Present",
+    "marked_by": "shreyagovekar4@gmail.com"
+  },
+  {
+    "id": 8,
+    "student_email": "student@campusconnect.com",
+    "date": "2026-06-15",
+    "subject": "CS-306 Database Systems",
+    "status": "Present",
+    "marked_by": "shreyagovekar4@gmail.com"
+  },
+  {
+    "id": 9,
+    "student_email": "vaibhavi@student.com",
+    "date": "2026-06-15",
+    "subject": "CS-306 Database Systems",
+    "status": "Present",
+    "marked_by": "shreyagovekar4@gmail.com"
+  },
+  {
+    "id": 10,
+    "student_email": "neha@gmail.com",
+    "date": "2026-06-15",
+    "subject": "CS-306 Database Systems",
+    "status": "Present",
+    "marked_by": "shreyagovekar4@gmail.com"
+  },
+  {
+    "id": 11,
+    "student_email": "priya@123",
+    "date": "2026-06-15",
+    "subject": "CS-306 Database Systems",
+    "status": "Absent",
+    "marked_by": "shreyagovekar4@gmail.com"
+  },
+  {
+    "id": 12,
+    "student_email": "student@campusconnect.com",
+    "date": "2026-06-15",
+    "subject": "CS-308 Operating Systems",
+    "status": "Present",
+    "marked_by": "riya@gmail.com"
+  },
+  {
+    "id": 13,
+    "student_email": "vaibhavi@student.com",
+    "date": "2026-06-15",
+    "subject": "CS-308 Operating Systems",
+    "status": "Present",
+    "marked_by": "riya@gmail.com"
+  },
+  {
+    "id": 14,
+    "student_email": "neha@gmail.com",
+    "date": "2026-06-15",
+    "subject": "CS-308 Operating Systems",
+    "status": "Present",
+    "marked_by": "riya@gmail.com"
+  },
+  {
+    "id": 15,
+    "student_email": "priya@123",
+    "date": "2026-06-15",
+    "subject": "CS-308 Operating Systems",
+    "status": "Present",
+    "marked_by": "riya@gmail.com"
+  },
+  {
+    "id": 16,
+    "student_email": "vaishnavi@gmail.com",
+    "date": "2026-06-15",
+    "subject": "CS-308 Operating Systems",
+    "status": "Present",
+    "marked_by": "riya@gmail.com"
+  }
+]

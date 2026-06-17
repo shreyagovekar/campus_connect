@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organize Event | Campus Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <i class="fa-solid fa-graduation-cap"></i> CAMPUS CONNECT
+    </a>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <span style="font-size: 0.9rem; color: var(--text-secondary);">
+        Role: <strong style="color: var(--accent-purple);">Faculty</strong>
+      </span>
+      <a href="{{ url_for('logout') }}" class="nav-btn nav-btn-outline" style="padding: 0.4rem 1.2rem;">
+        <i class="fa-solid fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Grid -->
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div>
+        <h3 class="sidebar-title">Navigation</h3>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="{{ url_for('faculty_dashboard') }}" class="sidebar-link">
+              <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('faculty_profile') }}" class="sidebar-link">
+              <i class="fa-solid fa-id-card"></i> Profile Details
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('faculty_attendance') }}" class="sidebar-link">
+              <i class="fa-solid fa-clipboard-user"></i> Mark Attendance
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('faculty_create_event') }}" class="sidebar-link active">
+              <i class="fa-solid fa-calendar-plus"></i> Organize Event
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('faculty_announcements') }}" class="sidebar-link">
+              <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main fade-in-up">
+      <div>
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Organize College Event</h2>
+        <p style="color: var(--text-secondary);">Schedule department symposiums, guest workshops, or sports championships.</p>
+      </div>
+
+      <div class="glass dash-card" style="max-width: 700px;">
+        <div class="card-header" style="margin-bottom: 1.5rem;">
+          <h3 class="card-title"><i class="fa-regular fa-calendar-check text-accent-cyan"></i> Event Creation Sheet</h3>
+        </div>
+
+        <form action="{{ url_for('faculty_create_event') }}" method="POST">
+          <div class="form-group">
+            <label class="form-label" for="evTitle">Event Title</label>
+            <input type="text" id="evTitle" name="title" class="form-control" placeholder="Guest Lecture on Algorithmic Complexity" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="evDesc">Description</label>
+            <textarea id="evDesc" name="description" class="form-control" rows="4" placeholder="Brief outline, schedule timings, eligibility guidelines, or registration fee info..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="evDate">Schedule Date</label>
+              <input type="date" id="evDate" name="date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="evTime">Schedule Time</label>
+              <input type="text" id="evTime" name="time" class="form-control" placeholder="10:30 AM" required />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 2rem;">
+            <label class="form-label" for="evVenue">Venue / Auditorium</label>
+            <input type="text" id="evVenue" name="venue" class="form-control" placeholder="Turing Seminar Room, Block C" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-regular fa-calendar-plus"></i> Publish College Event
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

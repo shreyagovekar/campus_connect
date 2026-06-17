@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | Campus Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <i class="fa-solid fa-graduation-cap"></i> CAMPUS CONNECT
+    </a>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <span style="font-size: 0.9rem; color: var(--text-secondary);">
+        Role: <strong style="color: var(--accent-cyan);">Student</strong>
+      </span>
+      <a href="{{ url_for('logout') }}" class="nav-btn nav-btn-outline" style="padding: 0.4rem 1.2rem;">
+        <i class="fa-solid fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Grid -->
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div>
+        <h3 class="sidebar-title">Navigation</h3>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="{{ url_for('student_dashboard') }}" class="sidebar-link">
+              <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_profile') }}" class="sidebar-link active">
+              <i class="fa-solid fa-user"></i> Profile details
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_attendance') }}" class="sidebar-link">
+              <i class="fa-solid fa-clipboard-user"></i> Attendance tracker
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_events') }}" class="sidebar-link">
+              <i class="fa-solid fa-calendar-days"></i> College events
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_announcements') }}" class="sidebar-link">
+              <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_resources') }}" class="sidebar-link">
+              <i class="fa-solid fa-folder-open"></i> Study Resources
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_feedback') }}" class="sidebar-link">
+              <i class="fa-solid fa-comments"></i> Support & Feedback
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main fade-in-up">
+      <div>
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Student Profile details</h2>
+        <p style="color: var(--text-secondary);">Manage your contact details, roll numbers, and billing addresses.</p>
+      </div>
+
+      <!-- Profile Form -->
+      <div class="glass dash-card" style="max-width: 700px;">
+        <div class="card-header" style="margin-bottom: 1.5rem;">
+          <h3 class="card-title"><i class="fa-solid fa-id-card text-accent-cyan"></i> Edit Profile Information</h3>
+        </div>
+
+        <form action="{{ url_for('student_profile') }}" method="POST">
+          <div class="form-group">
+            <label class="form-label" for="studEmail">Registered Email Address</label>
+            <input 
+              type="email" 
+              id="studEmail" 
+              class="form-control" 
+              value="{{ profile.email }}" 
+              disabled 
+              style="opacity: 0.6; cursor: not-allowed;"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="studName">Full Name</label>
+              <input 
+                type="text" 
+                id="studName" 
+                name="name" 
+                class="form-control" 
+                value="{{ profile.name }}" 
+                placeholder="Jane Doe" 
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studRoll">Roll Number</label>
+              <input 
+                type="text" 
+                id="studRoll" 
+                name="roll_no" 
+                class="form-control" 
+                value="{{ profile.roll_no }}" 
+                placeholder="CS202601" 
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="studDept">Department</label>
+              <select id="studDept" name="department" class="form-control form-select" required>
+                <option value="Computer Science" {% if profile.department == 'Computer Science' %}selected{% endif %}>Computer Science</option>
+                <option value="Information Technology" {% if profile.department == 'Information Technology' %}selected{% endif %}>Information Technology</option>
+                <option value="Electronics Eng" {% if profile.department == 'Electronics Eng' %}selected{% endif %}>Electronics Eng</option>
+                <option value="Mechanical Eng" {% if profile.department == 'Mechanical Eng' %}selected{% endif %}>Mechanical Eng</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studSem">Current Semester</label>
+              <select id="studSem" name="semester" class="form-control form-select" required>
+                <option value="1st" {% if profile.semester == '1st' %}selected{% endif %}>1st Semester</option>
+                <option value="2nd" {% if profile.semester == '2nd' %}selected{% endif %}>2nd Semester</option>
+                <option value="3rd" {% if profile.semester == '3rd' %}selected{% endif %}>3rd Semester</option>
+                <option value="4th" {% if profile.semester == '4th' %}selected{% endif %}>4th Semester</option>
+                <option value="5th" {% if profile.semester == '5th' %}selected{% endif %}>5th Semester</option>
+                <option value="6th" {% if profile.semester == '6th' %}selected{% endif %}>6th Semester</option>
+                <option value="7th" {% if profile.semester == '7th' %}selected{% endif %}>7th Semester</option>
+                <option value="8th" {% if profile.semester == '8th' %}selected{% endif %}>8th Semester</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="studContact">Contact number</label>
+            <input 
+              type="text" 
+              id="studContact" 
+              name="contact" 
+              class="form-control" 
+              value="{{ profile.contact or '' }}" 
+              placeholder="+91 98765 43210"
+            />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 2rem;">
+            <label class="form-label" for="studAddr">Residential Address</label>
+            <input 
+              type="text" 
+              id="studAddr" 
+              name="address" 
+              class="form-control" 
+              value="{{ profile.address or '' }}" 
+              placeholder="Hostel Block A, Room 102"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem; width: fit-content;">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Save Profile Details
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

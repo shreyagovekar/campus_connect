@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect | Modern Academic Management Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <i class="fa-solid fa-graduation-cap"></i> CAMPUS CONNECT
+    </a>
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+    </ul>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      {% if session.get('user') %}
+        <span class="nav-link" style="font-size: 0.9rem;">
+          Welcome, <strong>{{ session['user']['name'] }}</strong>
+        </span>
+        <a href="{{ url_for(session['user']['role'] + '_dashboard') }}" class="nav-btn nav-btn-primary">
+          <i class="fa-solid fa-gauge"></i> Dashboard
+        </a>
+        <a href="{{ url_for('logout') }}" class="nav-btn nav-btn-outline">
+          <i class="fa-solid fa-sign-out-alt"></i> Logout
+        </a>
+      {% else %}
+        <a href="{{ url_for('login_page') }}" class="nav-btn nav-btn-outline">
+          <i class="fa-solid fa-sign-in-alt"></i> Sign In
+        </a>
+        <a href="{{ url_for('register_page') }}" class="nav-btn nav-btn-primary">
+          <i class="fa-solid fa-user-plus"></i> Join Us
+        </a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="page-container">
+    <section class="hero fade-in-up">
+      <div class="hero-tag">
+        <i class="fa-solid fa-rocket"></i> Next-Gen Student & Faculty Platform
+      </div>
+      <h1 class="hero-title">Empowering Campus Collaboration & Success</h1>
+      <p class="hero-subtitle">
+        Campus Connect unites administrators, teachers, and students in one seamless, high-performance ecosystem. Manage attendance, track events, share learning resources, and post announcements instantly.
+      </p>
+      <div class="hero-cta">
+        {% if session.get('user') %}
+          <a href="{{ url_for(session['user']['role'] + '_dashboard') }}" class="nav-btn nav-btn-primary">
+            Go to Your Dashboard <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        {% else %}
+          <a href="{{ url_for('login_page') }}" class="nav-btn nav-btn-primary">
+            Sign In to Portal <i class="fa-solid fa-right-to-bracket"></i>
+          </a>
+          <a href="{{ url_for('register_page') }}" class="nav-btn nav-btn-outline">
+            Create Account <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        {% endif %}
+      </div>
+    </section>
+  </header>
+
+  <!-- Stats Grid -->
+  <section class="page-container" style="margin-top: 0;" id="about">
+    <div class="stats-grid fade-in-up delay-1">
+      <div class="stat-card glass glow-cyan">
+        <div class="stat-icon cyan"><i class="fa-solid fa-user-graduate"></i></div>
+        <div>
+          <div class="stat-value">5,200+</div>
+          <div class="stat-label">Active Students</div>
+        </div>
+      </div>
+      <div class="stat-card glass glow-purple">
+        <div class="stat-icon purple"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div>
+          <div class="stat-value">180+</div>
+          <div class="stat-label">Expert Faculty</div>
+        </div>
+      </div>
+      <div class="stat-card glass glow-cyan">
+        <div class="stat-icon cyan"><i class="fa-solid fa-sitemap"></i></div>
+        <div>
+          <div class="stat-value">12+</div>
+          <div class="stat-label">Academic Branches</div>
+        </div>
+      </div>
+      <div class="stat-card glass glow-purple">
+        <div class="stat-icon purple"><i class="fa-solid fa-percent"></i></div>
+        <div>
+          <div class="stat-value">98.4%</div>
+          <div class="stat-label">Placement Record</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features List -->
+  <section class="page-container" id="features">
+    <h2 class="section-title fade-in-up">Three Portals, One Connected Campus</h2>
+    <div class="grid-3 fade-in-up delay-2">
+      <!-- Admin Portal -->
+      <div class="feature-card glass">
+        <div class="feature-icon-wrapper">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <h3>Administrative Panel</h3>
+        <p>Manage faculty databases, audit student rosters, configure campus events, and dispatch official notices to the entire university community.</p>
+      </div>
+
+      <!-- Faculty Portal -->
+      <div class="feature-card glass">
+        <div class="feature-icon-wrapper">
+          <i class="fa-solid fa-chalkboard"></i>
+        </div>
+        <h3>Faculty Dashboard</h3>
+        <p>Track academic attendance, publish lecture study sheets, submit student feedback directly, and schedule department-wide seminars or guest lectures.</p>
+      </div>
+
+      <!-- Student Portal -->
+      <div class="feature-card glass">
+        <div class="feature-icon-wrapper">
+          <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+        <h3>Student Portal</h3>
+        <p>View personal schedules, evaluate subject attendance curves, download learning resources, submit feedback tickets, and read real-time announcements.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split Information Section -->
+  <section class="page-container">
+    <div class="split-container fade-in-up delay-3">
+      <div class="split-text">
+        <h2>Stay Updated with Campus Happenings</h2>
+        <p>
+          Never miss an deadline or guest lecture. Our live announcements feed and events dashboard keeps you aligned with your classes and extracurricular groups. Join the modern university movement.
+        </p>
+        <a href="{{ url_for('register_page') }}" class="nav-btn nav-btn-primary">Get Started Today</a>
+      </div>
+      <div class="glass" style="padding: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem;">
+        <h3 style="border-bottom: 1px solid var(--glass-border); padding-bottom: 0.75rem;">
+          <i class="fa-solid fa-bullhorn text-accent-cyan" style="color: var(--accent-cyan); margin-right: 0.5rem;"></i> Recent Notices
+        </h3>
+        {% if recent_announcements %}
+          {% for ann in recent_announcements %}
+            <div style="border-left: 2px solid var(--accent-cyan); padding-left: 1rem;">
+              <h4 style="font-size: 1.05rem;">{{ ann.title }}</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0.25rem 0;">{{ ann.description }}</p>
+              <small style="color: var(--text-muted); font-size: 0.75rem;"><i class="fa-regular fa-clock"></i> {{ ann.date }} | By {{ ann.posted_by }}</small>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p style="color: var(--text-muted); font-size: 0.9rem;">No announcements posted yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="page-container" style="border-top: 1px solid var(--glass-border); padding-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+    <p>&copy; 2026 Campus Connect Inc. All rights reserved. Built using Python, Flask & JSON.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

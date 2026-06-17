@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "title": "Annual Hackathon 2026",
+    "description": "Code and innovate over 48 hours for exciting prizes. Open to all branches.",
+    "date": "2026-07-10",
+    "time": "09:00 AM",
+    "venue": "Campus Convention Center",
+    "created_by": "admin@campusconnect.com"
+  },
+  {
+    "id": 2,
+    "title": "Guest Lecture on AI & Ethics",
+    "description": "A deep dive into moral guidelines and security principles in AI development.",
+    "date": "2026-06-25",
+    "time": "02:00 PM",
+    "venue": "Seminar Hall B, Block A",
+    "created_by": "faculty@campusconnect.com"
+  },
+  {
+    "id": 3,
+    "title": "annual gathring",
+    "description": "for students and college members only no one allowed  from out off college  campus ",
+    "date": "2027-01-10",
+    "time": "7.00pm",
+    "venue": "college auditorium",
+    "created_by": "shreyagovekar4@gmail.com"
+  }
+]

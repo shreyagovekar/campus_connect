@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notice Board | Campus Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <i class="fa-solid fa-graduation-cap"></i> CAMPUS CONNECT
+    </a>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <span style="font-size: 0.9rem; color: var(--text-secondary);">
+        Role: <strong style="color: var(--accent-cyan);">Student</strong>
+      </span>
+      <a href="{{ url_for('logout') }}" class="nav-btn nav-btn-outline" style="padding: 0.4rem 1.2rem;">
+        <i class="fa-solid fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Grid -->
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div>
+        <h3 class="sidebar-title">Navigation</h3>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="{{ url_for('student_dashboard') }}" class="sidebar-link">
+              <i class="fa-solid fa-chart-line"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_profile') }}" class="sidebar-link">
+              <i class="fa-solid fa-user"></i> Profile details
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_attendance') }}" class="sidebar-link">
+              <i class="fa-solid fa-clipboard-user"></i> Attendance tracker
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_events') }}" class="sidebar-link">
+              <i class="fa-solid fa-calendar-days"></i> College events
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_announcements') }}" class="sidebar-link active">
+              <i class="fa-solid fa-bullhorn"></i> Announcements
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_resources') }}" class="sidebar-link">
+              <i class="fa-solid fa-folder-open"></i> Study Resources
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('student_feedback') }}" class="sidebar-link">
+              <i class="fa-solid fa-comments"></i> Support & Feedback
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main fade-in-up">
+      <div>
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Official Announcements</h2>
+        <p style="color: var(--text-secondary);">Stay updated with exam schedules, holiday notices, and faculty declarations.</p>
+      </div>
+
+      <!-- Notice board list -->
+      <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem;">
+        {% if announcements %}
+          {% for ann in announcements %}
+            <div class="glass dash-card" style="padding: 1.75rem 2.5rem; border-left: 4px solid var(--accent-purple);">
+              <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--accent-cyan);">{{ ann.title }}</h3>
+              <small style="color: var(--text-muted); font-size: 0.8rem; display: block; margin: 0.25rem 0 1rem;">
+                <i class="fa-regular fa-calendar-check"></i> Published on {{ ann.date }} | Posted by: <strong>{{ ann.posted_by }}</strong>
+              </small>
+              <p style="color: var(--text-secondary); font-size: 0.95rem;">{{ ann.description }}</p>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="glass" style="text-align: center; color: var(--text-muted); padding: 5rem 0;">
+            <i class="fa-solid fa-bell-slash" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <p>Notice board is currently empty.</p>
+          </div>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

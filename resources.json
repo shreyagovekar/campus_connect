@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "title": "Algorithms Lecture Notes (Week 1-4)",
+    "description": "Comprehensive PDF detailing Dynamic Programming, Greedy Algorithms, and Complexity Analysis.",
+    "subject": "CS-302 Design & Analysis of Algorithms",
+    "link": "https://www.cs.princeton.edu/courses/archive/fall13/cos226/lectures.html",
+    "uploaded_by": "Prof. Alan Turing",
+    "date": "2026-06-10"
+  }
+]
